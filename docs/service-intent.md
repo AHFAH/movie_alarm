@@ -61,10 +61,10 @@
 - [ ] CGV 앱 딥링크 지원 여부와, 어느 화면까지 열 수 있는가
 - [ ] CGV 이용약관
 
-## 아직 미정
+## 인프라 (확정: 2026-12-10)
 
-- **DB:** JPA는 유지하고, 클라우드 VM 사양을 보고 정한다.
-  - RAM 2GB 이상이면 같은 VM에 MySQL(Docker)
-  - 1GB급이면 SQLite(의존성 추가는 확인 후)
-  - NoSQL은 데이터가 관계형이라 쓰지 않는다
-- **무료 클라우드 선택:** 고를 때 최신 무료 티어 조건을 확인한다.
+비교와 근거: `docs/infra-decision.md`
+
+- **클라우드:** Oracle Cloud Always Free, 홈 리전 서울, Ampere A1 VM 한 대(1 OCPU / 6GB로 시작).
+- **DB:** 같은 VM에 MySQL(Docker), JPA 유지. NoSQL은 데이터가 관계형이라 쓰지 않는다.
+- **대안:** A1을 끝내 못 만들면 Oracle E2 Micro(1GB) + SQLite(의존성 추가는 확인 후).
